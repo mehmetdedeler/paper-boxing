@@ -1,0 +1,15 @@
+You work on a two-player browser boxing game. Each player's real arms are read with a webcam and drive a 3D boxer. The game changes from flat pictures to real 3D now. Three.js 0.188 and TypeScript strict. Read `src/scene3d/contract.ts` first and follow it exactly. Do not change it.
+
+**Look:** a premium stylized 3D character film. Handmade vinyl-and-clay figures under warm arena light. Clear simple shapes, strong silhouettes, soft rounded forms, real materials (skin with soft sheen, worn leather gloves with a gentle clearcoat, satin shorts), warm key light, teal rim light, soft contact shadows. Our own design. Do not copy a character from any game or film. Colors: red #E4432D, teal #12908E, yellow #F5B82E, ink #1F1B2E, cream #F4E9D8.
+
+It must run at 60 pictures per second on a normal laptop, next to a webcam model that also uses the graphics chip. Total budget for the whole scene: 150k triangles, 60 draw calls, one shadow light with a 1024 map, no full-screen effects.
+
+Rules: no `any`, no `Math.random()` for shapes (use a fixed seed), free everything in `dispose`, small readable files. Do not install packages. Three people work at the same time, so touch only the files named in your job. Check types with `npx tsc --noEmit` and ignore errors in other files. If you can, render your work with a small test page and look at the picture before you finish; improve it until it looks good. `google-chrome` with Playwright is in node_modules (`channel: "chrome"`), and may be blocked in your sandbox. If it is blocked, say so. At the end report which checks you ran, the results, and what you could not check.
+
+## Your job: the ring and the light
+Files: `src/scene3d/ring/*` with `src/scene3d/ring/index.ts` that exports `createRing: MakeRing`, and pictures in `public/models/ring/`.
+
+- A square ring of about 6 x 6 m, floor on y = 0, centered at (0, 0, -0.8). Canvas floor with fine cloth detail, a big worn sun-shaped sign in the middle, four padded posts, three ropes in red, cream and yellow that hang a little, turnbuckle pads.
+- Behind the ropes a dark arena with a round crowd in 4 or 5 rising rows: simple rounded figures in dark warm and cool tones with rim light, as one instanced mesh, that sway gently and jump in `cheer`. Soft light beams from above, floating dust, small lamps far away, fog in ink color.
+- Light: a warm key spot from the upper front left with the only shadow map (tight frustum around the fighters, so the shadow is sharp), a soft hemisphere light, a teal rim light from behind right and a red one from behind left. The rival stands at about (0, 0, -1.3) and faces +z. His face must be well lit and stand out clearly from the background. Use a small environment map made in code (for example `PMREMGenerator` with a simple room scene) for the leather and satin. Set tone mapping, exposure and shadow type on the renderer. Use slight background softness with fog and low contrast, not with a blur effect.
+- You may use your image tool for textures (floor sign, cloth, wood). Small webp or png files, under 600 KB together. No text in the pictures.

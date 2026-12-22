@@ -1,0 +1,7 @@
+art-tests
+jobs
+tests
+*.md
+public/art/check-*.png
+public/art/master.png
+art-source
